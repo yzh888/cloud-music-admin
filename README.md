@@ -38,7 +38,17 @@ src/main/java/com/soft1851/cloud/music/admin/
 
 ## Running Locally
 
-1. Create a MySQL database and set the datasource (URL, username, password) and Redis connection in `src/main/resources/application.yml`.
+1. Create a MySQL database and start Redis. Connection settings are read from environment variables
+   (defaults in `src/main/resources/application.yml` point to localhost):
+
+   | Variable | Default |
+|---|---|
+   | `DB_URL` | `jdbc:mysql://localhost:3306/db_yzh?...` |
+   | `DB_USERNAME` | `root` |
+| `DB_PASSWORD` | empty |
+   | `REDIS_HOST` | `localhost` |
+| `REDIS_PASSWORD` | empty |
+
 2. Start the app:
 
 ```bash
