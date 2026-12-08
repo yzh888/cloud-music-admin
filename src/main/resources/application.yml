@@ -9,9 +9,9 @@ spring:
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
     driver-class-name: com.mysql.jdbc.Driver
-    url: jdbc:mysql://rm-m5ee476bu350735gjeo.mysql.rds.aliyuncs.com:3306/db_yzh?useUnide=true&characterEncoding=UTF-8&useSSL=false&autoReconnect=true
-    username: root
-    password: XuNiit_#
+    url: ${DB_URL:jdbc:mysql://localhost:3306/db_yzh?useUnide=true&characterEncoding=UTF-8&useSSL=false&autoReconnect=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
     hikari:
       # 最小连接数
       minimum-idle: 1
@@ -31,9 +31,9 @@ spring:
 
   redis:
     database: 0
-    password:
+    password: ${REDIS_PASSWORD:}
     port: 6379
-    host: localhost
+    host: ${REDIS_HOST:localhost}
     lettuce:
       pool:
         min-idle: 5
